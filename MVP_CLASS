@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>MVP PASS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #e2e8f0, #f8fafc);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Phone container */
+    .phone-frame {
+      width: 390px;
+      height: 844px;
+      background: #ffffff;
+      border-radius: 36px;
+      box-shadow: 0 0 0 8px #00000020, 0 20px 40px rgba(0,0,0,0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pass {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 90%;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #111827;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #6b7280;
+      margin: 6px 0 0;
+    }
+
+    .name-box {
+      background: linear-gradient(90deg, #0ea5e9, #6366f1);
+      color: white;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .list-item {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      font-weight: 500;
+      color: #1f2937;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.02);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    @media (max-width: 420px) {
+      .phone-frame {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .pass {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="pass">
+      <div class="header">
+        <h1>MVP PASS</h1>
+        <p>Official School Authorization</p>
+      </div>
+
+      <div class="name-box">Evan G</div>
+
+      <div class="list">
+        <div class="list-item">Allowed to leave class 3mins Early</div>
+        <div class="list-item">Allowed to go to the nurse at ANYTIME</div>
+        <div class="list-item">Allowed to go to the counselor at ANYTIME</div>
+        <div class="list-item">Allowed to go to scores at ANYTIME</div>
+        <div class="list-item">Not allowed To Go Outside</div>
+      </div>
+
+      <div class="footer">Issued: <span id="issuedDate"></span></div>
+    </div>
+  </div>
+
+  <script>
+    const dateEl = document.getElementById('issuedDate');
+    const now = new Date();
+    const opts = { year: 'numeric', month: 'short', day: 'numeric' };
+    dateEl.textContent = now.toLocaleDateString(undefined, opts);
+  </script>
+</body>
+</html>
